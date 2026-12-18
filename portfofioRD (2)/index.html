@@ -1,0 +1,1504 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Roland Rangba — Développeur Web &amp; Génie Logiciel | Galaxy OS
+    </title>
+    <meta
+      name="description"
+      content="Portfolio de Roland-Eliot Rangba, développeur web Front-End et ingénieur en réseaux télécom &amp; génie logiciel basé à Abidjan, Côte d'Ivoire."
+    />
+    <meta name="author" content="Roland-Eliot Rangba" />
+    <meta name="theme-color" content="#030209" />
+
+    <!-- Open Graph / LinkedIn / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta
+      property="og:title"
+      content="Roland Rangba — Développeur Web &amp; Génie Logiciel"
+    />
+    <meta
+      property="og:description"
+      content="Conception d'interfaces web modernes, applications métiers et solutions numériques à Abidjan."
+    />
+    <meta property="og:image" content="profile.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Favicon SVG inline -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23030209'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='900' font-size='28' fill='%2300F0FF'%3ERR_%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Boot / Initialisation -->
+    <div id="boot" role="status" aria-live="polite">
+      <div class="boot-logo">GALAXY&nbsp;OS</div>
+      <div class="boot-track"><div class="boot-fill"></div></div>
+      <div class="boot-status">
+        <span class="label">CHARGEMENT DU NOYAU</span> ·
+        <span class="boot-pct">0%</span>
+      </div>
+    </div>
+
+    <!-- Overlays HUD -->
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <div id="scrollBar" aria-hidden="true"></div>
+    <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+    <div class="space-scrim" aria-hidden="true"></div>
+
+    <!-- Barre de commande -->
+    <nav
+      class="navbar navbar-expand-lg fixed-top"
+      id="mainNavbar"
+      aria-label="Navigation principale"
+    >
+      <div class="container">
+        <a class="navbar-brand" href="#home" data-scroll
+          >RR<span class="blink">_</span></a
+        >
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Ouvrir le menu de navigation"
+        >
+          <span
+            class="fa-solid fa-bars-staggered text-white"
+            aria-hidden="true"
+          ></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#home" data-scroll>Accueil</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about" data-scroll>Profil</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#education" data-scroll>Formations</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#experience" data-scroll>Parcours</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#skills" data-scroll>Compétences</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects" data-scroll>Missions</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#certifications" data-scroll>Badges</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact" data-scroll>Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- Hero — Carte joueur -->
+      <section id="home" class="hero-section">
+        <div class="container">
+          <div class="row align-items-center justify-content-center g-5">
+            <div class="col-lg-7 text-center text-lg-start">
+              <span class="hero-badge animate-hero"
+                ><span class="pulse"></span>Disponible pour de nouvelles
+                opportunités</span
+              >
+              <p class="hero-eyebrow animate-hero">
+                JOUEUR&nbsp;<span>//</span>&nbsp;PROFIL ACTIF
+              </p>
+              <h1 class="hero-title animate-hero">
+                <span class="glitch" data-text="ROLAND RANGBA"
+                  >ROLAND RANGBA</span
+                >
+              </h1>
+              <h2 class="hero-subtitle animate-hero">
+                &lt;<span id="typewriter">DÉVELOPPEUR FRONT-END</span
+                ><span class="typewriter-cursor">_</span>&gt;
+              </h2>
+              <p
+                class="animate-hero text-secondary mx-auto mx-lg-0"
+                style="max-width: 620px"
+              >
+                Développeur Web Front-End, je
+                conçois et développe des interfaces modernes, des outils métiers
+                et des solutions numériques adaptées aux besoins des
+                entreprises.
+              </p>
+
+              <div
+                class="hero-stats animate-hero justify-content-center justify-content-lg-start"
+              >
+                <div class="stat-chip">
+                  <span class="num">4+</span
+                  ><span class="lbl">Ans de code</span>
+                </div>
+                <div class="stat-chip">
+                  <span class="num">15+</span
+                  ><span class="lbl">Projets</span>
+                </div>
+                <div class="stat-chip">
+                  <span class="num">10+</span
+                  ><span class="lbl">Technologies</span>
+                </div>
+                <div class="stat-chip">
+                  <span class="num">3</span><span class="lbl">Langues</span>
+                </div>
+              </div>
+
+              <div
+                class="animate-hero d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start gap-3"
+              >
+                <a href="#projects" data-scroll class="btn btn-primary-saas"
+                  >Voir mes missions</a
+                >
+                <a
+                  href="CV_Roland-Eliot_Rangba.pdf"
+                  download="CV_Roland-Eliot_Rangba.pdf"
+                  class="btn btn-outline-saas"
+                  ><i class="fa-solid fa-file-arrow-down me-2"></i>Télécharger mon CV</a
+                >
+                <a href="#contact" data-scroll class="text-white text-decoration-none fw-600 small uppercase letter-spacing-1 ms-lg-2"
+                  >Me contacter <i class="fa-solid fa-arrow-right ms-1"></i
+                ></a>
+              </div>
+            </div>
+
+            <div class="col-lg-5 d-flex justify-content-center">
+              <div class="hero-photo-wrap animate-hero" id="heroPhotoWrap">
+                <div class="hero-photo-float">
+                  <div class="hero-photo-card" id="heroPhotoCard">
+                    <div class="photo-frame">
+                      <img
+                        src="profile.jpg"
+                        alt="Portrait de Roland-Eliot Rangba, développeur web"
+                        width="600"
+                        height="800"
+                        loading="eager"
+                        fetchpriority="high"
+                      />
+                      <div class="photo-sheen"></div>
+                      <div class="photo-scan"></div>
+                    </div>
+                    <span class="photo-corner tl"></span>
+                    <span class="photo-corner tr"></span>
+                    <span class="photo-corner bl"></span>
+                    <span class="photo-corner br"></span>
+                    <span class="photo-tag"
+                      ><span class="dot-live"></span>ONLINE</span
+                    >
+                    <span class="photo-id"
+                      >RR‑01 <i class="fa-solid fa-code"></i> DEV</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a
+          href="#about"
+          data-scroll
+          class="hero-scroll text-decoration-none"
+          aria-label="Défiler vers la section Profil"
+        >
+          <div class="mouse"></div>
+          Défiler
+        </a>
+      </section>
+
+      <!-- Profil -->
+      <section id="about" class="section-padding">
+        <div class="container">
+          <span class="section-tag">Secteur 01 · Profil</span>
+          <h2 class="display">
+            Fiche <span class="text-cyan">Personnage.</span>
+          </h2>
+
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div
+                class="card-saas h-100 d-flex flex-column justify-content-between"
+              >
+                <div>
+                  <p class="text-secondary fs-5 mb-4">
+                    Spécialisé en informatique appliquée à la gestion et en
+                    génie logiciel, avec une forte passion pour la création de
+                    solutions numériques innovantes, fiables et adaptées aux
+                    besoins des entreprises. Mon objectif est de contribuer à la
+                    transformation digitale en concevant des interfaces web
+                    modernes et performantes.
+                  </p>
+                </div>
+                <div class="row g-4 pt-4 border-top border-dark mt-2">
+                  <div class="col-md-5">
+                    <p class="text-muted small mb-1 uppercase stat-label">
+                      Localisation
+                    </p>
+                    <p class="small text-white mb-0">
+                      <i class="fa-solid fa-location-dot text-cyan me-2"></i
+                      >Abidjan, Cocody 2 Plateaux, Côte d'Ivoire
+                    </p>
+                  </div>
+                  <div class="col-md-7">
+                    <p class="text-muted small mb-1 uppercase stat-label">
+                      Contact Direct
+                    </p>
+                    <div class="small text-white mb-0 d-flex flex-column gap-2">
+                      <a
+                        href="mailto:rolandrangba@gmail.com"
+                        class="contact-link text-white text-decoration-none d-inline-flex align-items-center"
+                      >
+                        <i class="fa-solid fa-envelope text-cyan me-2"></i
+                        >rolandrangba@gmail.com
+                      </a>
+                      <a
+                        href="https://wa.me/2250173931199"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="contact-link text-white text-decoration-none d-inline-flex align-items-center"
+                      >
+                        <i class="fab fa-whatsapp text-success me-2"></i>+225 01
+                        73 93 11 99
+                      </a>
+                      <a
+                        href="https://www.linkedin.com/in/rolandeliot-rangba"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="contact-link text-white text-decoration-none d-inline-flex align-items-center"
+                      >
+                        <i class="fab fa-linkedin text-info me-2"></i
+                        >Roland-Eliot Rangba
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div
+                class="card-saas h-100 d-flex flex-column justify-content-between"
+              >
+                <div class="pb-4 border-bottom border-dark">
+                  <h3 class="text-cyan small fw-800 mb-3 stat-label">
+                    LANGUES
+                  </h3>
+                  <p class="text-white small mb-0">
+                    Français : Courant · Sango : Courant · Anglais :
+                    Intermédiaire
+                  </p>
+                </div>
+                <div class="py-4 border-bottom border-dark">
+                  <h3 class="text-cyan small fw-800 mb-3 stat-label">
+                    CENTRES D'INTÉRÊT
+                  </h3>
+                  <p class="text-white small mb-0">
+                    Innovation technologique · Veille &amp; blogs techniques ·
+                    Architecture logicielle &amp; IA
+                  </p>
+                </div>
+                <div
+                  class="pt-4 d-flex flex-wrap gap-3 align-items-center justify-content-between"
+                >
+                  <span class="text-muted small uppercase stat-label"
+                    >Curriculum Vitae</span
+                  >
+                  <div class="d-flex flex-wrap gap-2">
+                    <a
+                      href="CV_Roland-Eliot_Rangba.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-outline-saas btn-sm py-2 px-3"
+                    >
+                      <i class="fa-solid fa-eye me-2"></i>Consulter
+                    </a>
+                    <a
+                      href="CV_Roland-Eliot_Rangba.pdf"
+                      download="CV_Roland-Eliot_Rangba.pdf"
+                      class="btn btn-primary-saas btn-sm py-2 px-3"
+                    >
+                      <i class="fa-solid fa-file-arrow-down me-2"></i>Télécharger (PDF)
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formations -->
+      <section id="education" class="section-padding bg-darker">
+        <div class="container">
+          <span class="section-tag">Secteur 02 · Formation</span>
+          <h2 class="display">
+            Arbre de <span class="text-cyan">Compétences.</span>
+          </h2>
+          <div class="row g-4 justify-content-center">
+            <div class="col-md-6 col-lg-4">
+              <div
+                class="card-saas h-100 d-flex flex-column justify-content-between"
+              >
+                <div>
+                  <div class="mb-3">
+                    <span
+                      class="hero-badge mb-0"
+                      style="padding: 4px 12px; font-size: 10px"
+                      ><span class="pulse"></span>En cours</span
+                    >
+                  </div>
+                  <h3 class="fs-5 text-white mb-2">
+                    Master 2 en Sciences Informatiques (RTGL)
+                  </h3>
+                </div>
+                <div class="pt-3 border-top border-dark">
+                  <span class="text-muted small uppercase stat-label"
+                    >École</span
+                  >
+                  <p class="small text-cyan mb-0">
+                    Institut de Formation Sainte Marie (IFSM), Abidjan
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <div
+                class="card-saas h-100 d-flex flex-column justify-content-between"
+              >
+                <div>
+                  <div class="mb-3">
+                    <span
+                      class="hero-badge mb-0"
+                      style="padding: 4px 12px; font-size: 10px"
+                      >2025 - 2026</span
+                    >
+                  </div>
+                  <h3 class="fs-5 text-white mb-2">
+                    Master 1 en Sciences Informatiques (RTGL)
+                  </h3>
+                </div>
+                <div class="pt-3 border-top border-dark">
+                  <span class="text-muted small uppercase stat-label"
+                    >École</span
+                  >
+                  <p class="small text-cyan mb-0">IFSM, Abidjan</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+              <div
+                class="card-saas h-100 d-flex flex-column justify-content-between"
+              >
+                <div>
+                  <div class="mb-3">
+                    <span
+                      class="hero-badge mb-0"
+                      style="padding: 4px 12px; font-size: 10px"
+                      >2025</span
+                    >
+                  </div>
+                  <h3 class="fs-5 text-white mb-2">
+                    Licence en Sciences Informatiques, option Génie Logiciel
+                  </h3>
+                </div>
+                <div class="pt-3 border-top border-dark">
+                  <span class="text-muted small uppercase stat-label"
+                    >École</span
+                  >
+                  <p class="small text-cyan mb-0">IFSM, Abidjan</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-6">
+              <div
+                class="card-saas h-100 d-flex flex-column justify-content-between"
+              >
+                <div>
+                  <div class="mb-3">
+                    <span
+                      class="hero-badge mb-0"
+                      style="padding: 4px 12px; font-size: 10px"
+                      >2020 - 2022</span
+                    >
+                  </div>
+                  <h3 class="fs-5 text-white mb-2">Informatique de Gestion</h3>
+                </div>
+                <div class="pt-3 border-top border-dark">
+                  <span class="text-muted small uppercase stat-label"
+                    >École</span
+                  >
+                  <p class="small text-cyan mb-0">
+                    Office National de l'Informatique
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-6">
+              <div
+                class="card-saas h-100 d-flex flex-column justify-content-between"
+              >
+                <div>
+                  <div class="mb-3">
+                    <span
+                      class="hero-badge mb-0"
+                      style="padding: 4px 12px; font-size: 10px"
+                      >Secondaire</span
+                    >
+                  </div>
+                  <h3 class="fs-5 text-white mb-2">
+                    Baccalauréat Technique, série G1
+                  </h3>
+                </div>
+                <div class="pt-3 border-top border-dark">
+                  <span class="text-muted small uppercase stat-label"
+                    >École</span
+                  >
+                  <p class="small text-cyan mb-0">Lycée Technique</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Parcours -->
+      <section id="experience" class="section-padding">
+        <div class="container">
+          <span class="section-tag">Secteur 03 · Parcours</span>
+          <h2 class="display">
+            Journal de <span class="text-cyan">Bord.</span>
+          </h2>
+          <div class="timeline-saas mt-5">
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <span class="timeline-date">2026 — Présent</span>
+              <h3 class="fs-4">
+                Développeur &amp; Support Back-Office Télécom
+              </h3>
+              <p class="text-cyan small fw-600 mb-2">
+                GNOC HUAWEI — Abidjan, Côte d'Ivoire
+              </p>
+              <p class="text-secondary small">
+                Supervision des systèmes réseaux, automatisation du suivi des
+                tickets techniques et maintien en condition opérationnelle des
+                services de télécommunications.
+              </p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <span class="timeline-date">2025</span>
+              <h3 class="fs-4">Développeur Web Front-End (Stage)</h3>
+              <p class="text-cyan small fw-600 mb-2">
+                Agence Digitale — Abidjan, Côte d'Ivoire
+              </p>
+              <p class="text-secondary small">
+                Refonte d'une plateforme e-commerce : intégration pixel-perfect
+                de maquettes Figma en HTML5, SASS et JavaScript ES6,
+                optimisation mobile-first et amélioration des performances
+                d'affichage.
+              </p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <span class="timeline-date">2022 — Présent</span>
+              <h3 class="fs-4">Développeur Web Freelance</h3>
+              <p class="text-cyan small fw-600 mb-2">
+                Projets Indépendants — Abidjan
+              </p>
+              <p class="text-secondary small">
+                Conception et mise en ligne de sites vitrines et d'outils
+                métiers sur mesure pour des PME et artisans locaux, avec
+                optimisation du référencement naturel (SEO) et du temps de
+                chargement.
+              </p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <span class="timeline-date">2023</span>
+              <h3 class="fs-4">
+                Responsable Technique &amp; Gestionnaire d'Espace Numérique
+              </h3>
+              <p class="text-cyan small fw-600 mb-2">
+                Espace de Coworking — Abidjan, Côte d'Ivoire
+              </p>
+              <p class="text-secondary small">
+                Administration du réseau local, maintenance préventive et
+                curative du parc informatique et assistance technique auprès des
+                utilisateurs professionnels.
+              </p>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <span class="timeline-date">2022</span>
+              <h3 class="fs-4">Président d'Association</h3>
+              <p class="text-cyan small fw-600 mb-2">
+                Association des Jeunes Leadership et Gestion d'Activités
+              </p>
+              <p class="text-secondary small">
+                Pilotage d'équipes, coordination de projets associatifs et
+                conduite d'initiatives favorisant l'insertion et l'engagement
+                des jeunes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compétences -->
+      <section id="skills" class="section-padding bg-darker">
+        <div class="container">
+          <span class="section-tag">Secteur 04 · Statistiques</span>
+          <h2 class="display">
+            Points de <span class="text-cyan">Puissance.</span>
+          </h2>
+          <div class="row g-5">
+            <div class="col-lg-6">
+              <h3
+                class="text-white small fw-800 mb-4 uppercase letter-spacing-2 stat-label"
+              >
+                LANGAGES &amp; FRAMEWORKS
+              </h3>
+              <div class="progress-wrap">
+                <div class="progress-info">
+                  <span>HTML5 / CSS3 / SASS / Bootstrap</span
+                  ><span>Maîtrisé · 90%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-bar" style="width: 90%"></div>
+                </div>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-info">
+                  <span>JavaScript (ES6+) / React / Vue.js</span
+                  ><span>Avancé · 85%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-bar" style="width: 85%"></div>
+                </div>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-info">
+                  <span>Python / Flask / IA (RAG, LLM, Ollama, FastMCP)</span
+                  ><span>Avancé · 85%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-bar" style="width: 85%"></div>
+                </div>
+              </div>
+              <div class="progress-wrap mb-0">
+                <div class="progress-info">
+                  <span>PHP / PDO / Laravel / Node.js</span
+                  ><span>Opérationnel · 80%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-bar" style="width: 80%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <h3 class="text-white small fw-800 mb-3 uppercase stat-label">
+                    BASES DE DONNÉES
+                  </h3>
+                  <div class="d-flex flex-wrap">
+                    <span class="skill-tag"
+                      ><i class="fa-solid fa-database"></i> MySQL</span
+                    >
+                    <span class="skill-tag"
+                      ><i class="fa-solid fa-server"></i> PostgreSQL / pgvector</span
+                    >
+                    <span class="skill-tag"
+                      ><i class="fa-solid fa-leaf"></i> MongoDB</span
+                    >
+                    <span class="skill-tag"
+                      ><i class="fa-solid fa-fire"></i> Firebase</span
+                    >
+                    <span class="skill-tag"
+                      ><i class="fa-solid fa-hard-drive"></i> IndexedDB</span
+                    >
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <h3 class="text-white small fw-800 mb-3 uppercase stat-label">
+                    DEVOPS, IA &amp; OUTILS
+                  </h3>
+                  <div class="d-flex flex-wrap">
+                    <span class="skill-tag"
+                      ><i class="fa-brands fa-git-alt"></i> Git / GitHub</span
+                    >
+                    <span class="skill-tag"
+                      ><i class="fa-brands fa-docker"></i> Docker</span
+                    >
+                    <span class="skill-tag"
+                      ><i class="fa-solid fa-brain"></i> Ollama / LLM</span
+                    >
+                    <span class="skill-tag"
+                      ><i class="fa-solid fa-microchip"></i> FastMCP</span
+                    >
+                    <span class="skill-tag"
+                      ><i class="fa-solid fa-gears"></i> Web Workers</span
+                    >
+                    <span class="skill-tag"
+                      ><i class="fa-brands fa-figma"></i> Figma</span
+                    >
+                  </div>
+                </div>
+                <div class="col-12 mt-4">
+                  <h3 class="text-white small fw-800 mb-3 uppercase stat-label">
+                    DATA VISUALISATION, MÉTHODES &amp; COLLABORATION
+                  </h3>
+                  <div class="d-flex flex-wrap">
+                    <span class="skill-tag"
+                      ><i class="fa-solid fa-chart-pie"></i> Chart.js</span
+                    >
+                    <span class="skill-tag"
+                      ><i class="fa-solid fa-file-csv"></i> SheetJS (XLSX)</span
+                    >
+                    <span class="skill-tag"
+                      ><i class="fa-solid fa-map-location-dot"></i> Leaflet</span
+                    >
+                    <span class="skill-tag"
+                      ><i class="fa-solid fa-qrcode"></i> QRCode / jsQR</span
+                    >
+                    <span class="skill-tag"
+                      ><i class="fa-solid fa-chart-bar"></i> Power BI</span
+                    >
+                    <span class="skill-tag"
+                      ><i class="fa-solid fa-file-excel"></i> Excel Avancé</span
+                    >
+                    <span class="skill-tag"
+                      ><i class="fa-solid fa-diagram-project"></i> UML /
+                      Merise</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Missions (Projets) -->
+      <section id="projects" class="section-padding">
+        <div class="container">
+          <span class="section-tag">Secteur 05 · Missions</span>
+          <h2 class="display">
+            Missions <span class="text-cyan">Accomplies.</span>
+          </h2>
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <article class="project-card d-flex flex-column justify-content-between">
+                <div>
+                  <div class="project-img">
+                    <img
+                      src="photo/carnet-whatsapp.png"
+                      alt="Capture d'écran de Carnet WhatsApp — Carnet de commandes pour vendeurs"
+                      loading="lazy"
+                    />
+                    <div class="project-links">
+                      <button
+                        type="button"
+                        class="project-link-btn btn-lightbox"
+                        data-img="photo/carnet-whatsapp.png"
+                        data-title="Carnet WhatsApp — Carnet de Commandes"
+                        title="Agrandir l'aperçu"
+                        aria-label="Agrandir l'aperçu de Carnet WhatsApp"
+                      >
+                        <i class="fa-solid fa-expand"></i>
+                      </button>
+                      <a
+                        href="https://carnet-whatsapp.web.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-link-btn"
+                        title="Ouvrir l'application"
+                        aria-label="Ouvrir Carnet WhatsApp en ligne"
+                        ><i class="fa-solid fa-arrow-up-right-from-square"></i
+                      ></a>
+                      <a
+                        href="#contact"
+                        data-scroll
+                        class="project-link-btn"
+                        title="Demander une démo"
+                        aria-label="Demander une démonstration de Carnet WhatsApp"
+                        ><i class="fa-solid fa-comments"></i
+                      ></a>
+                    </div>
+                  </div>
+                  <div class="p-4 pb-2">
+                    <h3 class="fs-5 text-white mb-2">
+                      Carnet WhatsApp — Carnet de Commandes
+                    </h3>
+                    <p class="text-secondary small mb-3">
+                      Application web qui aide les vendeurs à suivre leurs
+                      commandes WhatsApp, leurs paiements et leurs livraisons,
+                      avec connexion vendeur via Google ou e-mail.
+                    </p>
+                    <span class="text-cyan small fw-800 letter-spacing-1 d-block"
+                      >APPLICATION WEB · CONNEXION GOOGLE &amp; E-MAIL · SUIVI COMMANDES</span
+                    >
+                  </div>
+                </div>
+                <div class="project-footer px-4 pb-4 pt-2 d-flex align-items-center justify-content-between">
+                  <a
+                    href="https://carnet-whatsapp.web.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-footer-link"
+                  >
+                    <i class="fa-solid fa-globe me-1"></i>Voir le site
+                    <i class="fa-solid fa-arrow-up-right-from-square ms-1 small"></i>
+                  </a>
+                  <button
+                    type="button"
+                    class="project-footer-preview btn-lightbox"
+                    data-img="photo/carnet-whatsapp.png"
+                    data-title="Carnet WhatsApp — Carnet de Commandes"
+                  >
+                    <i class="fa-solid fa-expand me-1"></i>Aperçu
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-lg-4">
+              <article class="project-card d-flex flex-column justify-content-between">
+                <div>
+                  <div class="project-img">
+                    <img
+                      src="photo/roland-ai.png"
+                      alt="Capture d'écran de Roland AI — Plateforme d'assistance académique par IA"
+                      loading="lazy"
+                    />
+                    <div class="project-links">
+                      <button
+                        type="button"
+                        class="project-link-btn btn-lightbox"
+                        data-img="photo/roland-ai.png"
+                        data-title="Roland AI — Plateforme d'Assistance Académique & Révision par IA"
+                        title="Agrandir l'aperçu"
+                        aria-label="Agrandir la capture d'écran de Roland AI"
+                      >
+                        <i class="fa-solid fa-expand"></i>
+                      </button>
+                      <a
+                        href="https://github.com/Rangbaroland/roland.ai"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-link-btn"
+                        title="Voir sur GitHub"
+                        aria-label="Voir le code source de Roland AI sur GitHub"
+                        ><i class="fab fa-github"></i
+                      ></a>
+                      <a
+                        href="#contact"
+                        data-scroll
+                        class="project-link-btn"
+                        title="Demander une démo"
+                        aria-label="Demander une démonstration de Roland AI"
+                        ><i class="fa-solid fa-comments"></i
+                      ></a>
+                    </div>
+                  </div>
+                  <div class="p-4 pb-2">
+                    <h3 class="fs-5 text-white mb-2">
+                      Roland AI — Plateforme d'Assistance Académique &amp; Révision par IA
+                    </h3>
+                    <p class="text-secondary small mb-3">
+                      Plateforme d'apprentissage intelligent pour étudiants avec inférence IA 100% locale (Ollama / Qwen 2.5), serveur FastMCP pour l'analyse de cours (PDF, Word, Excel), mémoire persistante SQLite WAL et authentification JWT.
+                    </p>
+                    <span class="text-cyan small fw-800 letter-spacing-1 d-block"
+                      >REACT 19 · VITE 8 · PYTHON / FLASK · OLLAMA · FASTMCP · SQLITE</span
+                    >
+                  </div>
+                </div>
+                <div class="project-footer px-4 pb-4 pt-2 d-flex align-items-center justify-content-between">
+                  <a
+                    href="https://github.com/Rangbaroland/roland.ai"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-footer-link"
+                  >
+                    <i class="fab fa-github me-1"></i>Code source <i class="fa-solid fa-arrow-up-right-from-square ms-1 small"></i>
+                  </a>
+                  <button
+                    type="button"
+                    class="project-footer-preview btn-lightbox"
+                    data-img="photo/roland-ai.png"
+                    data-title="Roland AI — Plateforme d'Assistance Académique & Révision par IA"
+                  >
+                    <i class="fa-solid fa-expand me-1"></i>Aperçu
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-lg-4">
+              <article class="project-card d-flex flex-column justify-content-between">
+                <div>
+                  <div class="project-img">
+                    <img
+                      src="photo/inventory-app.jpg"
+                      alt="Capture d'écran d'Inventory Curator — Application web de gestion de stock"
+                      loading="lazy"
+                    />
+                    <div class="project-links">
+                      <button
+                        type="button"
+                        class="project-link-btn btn-lightbox"
+                        data-img="photo/inventory-app.jpg"
+                        data-title="Inventory Curator — Application Web de Gestion de Stock"
+                        title="Agrandir l'aperçu"
+                        aria-label="Agrandir la capture d'écran de Gestion de Stock"
+                      >
+                        <i class="fa-solid fa-expand"></i>
+                      </button>
+                      <a
+                        href="https://github.com/Rangbaroland/Projet-de-Soutenance-/tree/main/inventory_app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-link-btn"
+                        title="Voir sur GitHub"
+                        aria-label="Voir l'application de Gestion de Stock sur GitHub"
+                        ><i class="fab fa-github"></i
+                      ></a>
+                      <a
+                        href="#contact"
+                        data-scroll
+                        class="project-link-btn"
+                        title="Demander une démo"
+                        aria-label="Demander une démonstration de Gestion de Stock"
+                        ><i class="fa-solid fa-comments"></i
+                      ></a>
+                    </div>
+                  </div>
+                  <div class="p-4 pb-2">
+                    <h3 class="fs-5 text-white mb-2">
+                      Application Web de Gestion de Stock
+                    </h3>
+                    <p class="text-secondary small mb-3">
+                      Suivi en temps réel des entrées/sorties, génération et scan
+                      de QR codes produits, tableaux de bord Chart.js, alertes de
+                      seuil critique et export des inventaires.
+                    </p>
+                    <span class="text-cyan small fw-800 letter-spacing-1 d-block"
+                      >PHP / PDO · MYSQL · JS VANILLA · CHART.JS · QRCODE /
+                      JSQR</span
+                    >
+                  </div>
+                </div>
+                <div class="project-footer px-4 pb-4 pt-2 d-flex align-items-center justify-content-between">
+                  <a
+                    href="https://github.com/Rangbaroland/Projet-de-Soutenance-/tree/main/inventory_app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-footer-link"
+                  >
+                    <i class="fab fa-github me-1"></i>Code source <i class="fa-solid fa-arrow-up-right-from-square ms-1 small"></i>
+                  </a>
+                  <button
+                    type="button"
+                    class="project-footer-preview btn-lightbox"
+                    data-img="photo/inventory-app.jpg"
+                    data-title="Inventory Curator — Application Web de Gestion de Stock"
+                  >
+                    <i class="fa-solid fa-expand me-1"></i>Aperçu
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-lg-6">
+              <article class="project-card d-flex flex-column justify-content-between">
+                <div>
+                  <div class="project-img">
+                    <img
+                      src="photo/wst-analyzer.png"
+                      alt="Capture d'écran de WST Analyzer — Gestion des performances réseau"
+                      loading="lazy"
+                    />
+                    <div class="project-links">
+                      <button
+                        type="button"
+                        class="project-link-btn btn-lightbox"
+                        data-img="photo/wst-analyzer.png"
+                        data-title="WST Analyzer — Gestion des Performances Réseau / DAO"
+                        title="Agrandir l'aperçu"
+                        aria-label="Agrandir la capture d'écran de WST Analyzer"
+                      >
+                        <i class="fa-solid fa-expand"></i>
+                      </button>
+                      <a
+                        href="https://github.com/Rangbaroland/APP-Gestion-des-Performances/tree/main"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-link-btn"
+                        title="Voir sur GitHub"
+                        aria-label="Voir WST Analyser sur GitHub"
+                        ><i class="fab fa-github"></i
+                      ></a>
+                      <a
+                        href="#contact"
+                        data-scroll
+                        class="project-link-btn"
+                        title="Demander une démo"
+                        aria-label="Demander une démonstration de WST Analyser"
+                        ><i class="fa-solid fa-comments"></i
+                      ></a>
+                    </div>
+                  </div>
+                  <div class="p-4 pb-2">
+                    <h3 class="fs-4 text-white mb-2">
+                      Gestion des Performances d'Application / DAO (WST Analyser)
+                    </h3>
+                    <p class="text-secondary mb-3">
+                      Application web 100% côté client pour analyser les rapports
+                      Weekly Situation Template (WST) du réseau, dotée d'un store
+                      d'état centralisé et d'un Web Worker dédié au parsing haut
+                      volume.
+                    </p>
+                    <span class="text-cyan small fw-800 letter-spacing-1 d-block"
+                      >JAVASCRIPT ES6+ · WEB WORKERS · STATE STORE ·
+                      HTML5/CSS3</span
+                    >
+                  </div>
+                </div>
+                <div class="project-footer px-4 pb-4 pt-2 d-flex align-items-center justify-content-between">
+                  <a
+                    href="https://github.com/Rangbaroland/APP-Gestion-des-Performances/tree/main"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-footer-link"
+                  >
+                    <i class="fab fa-github me-1"></i>Code source <i class="fa-solid fa-arrow-up-right-from-square ms-1 small"></i>
+                  </a>
+                  <button
+                    type="button"
+                    class="project-footer-preview btn-lightbox"
+                    data-img="photo/wst-analyzer.png"
+                    data-title="WST Analyzer — Gestion des Performances Réseau / DAO"
+                  >
+                    <i class="fa-solid fa-expand me-1"></i>Aperçu
+                  </button>
+                </div>
+              </article>
+            </div>
+            <div class="col-lg-6">
+              <article class="project-card d-flex flex-column justify-content-between">
+                <div>
+                  <div class="project-img">
+                    <img
+                      src="photo/excel-analyser.png"
+                      alt="Capture d'écran de DATAAPP — Excel Data Analyser"
+                      loading="lazy"
+                    />
+                    <div class="project-links">
+                      <button
+                        type="button"
+                        class="project-link-btn btn-lightbox"
+                        data-img="photo/excel-analyser.png"
+                        data-title="DATAAPP — Excel Data Analyser & Cartographie BI"
+                        title="Agrandir l'aperçu"
+                        aria-label="Agrandir la capture d'écran d'Excel Data Analyser"
+                      >
+                        <i class="fa-solid fa-expand"></i>
+                      </button>
+                      <a
+                        href="https://github.com/Rangbaroland/APP_Analyse/tree/main/App_Analyse"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-link-btn"
+                        title="Voir sur GitHub"
+                        aria-label="Voir le code source d'Excel Data Analyser sur GitHub"
+                        ><i class="fab fa-github"></i
+                      ></a>
+                      <a
+                        href="#contact"
+                        data-scroll
+                        class="project-link-btn"
+                        title="Demander une démo"
+                        aria-label="Demander une démonstration d'Excel Data Analyser"
+                        ><i class="fa-solid fa-comments"></i
+                      ></a>
+                    </div>
+                  </div>
+                  <div class="p-4 pb-2">
+                    <h3 class="fs-4 text-white mb-2">
+                      Excel Data Analyser — Tableau de Bord BI &amp; Cartographie
+                    </h3>
+                    <p class="text-secondary mb-3">
+                      Application web de Business Intelligence ultra-légère transformant des fichiers Excel complexes en tableaux de bord interactifs et cartes géographiques côté client, sans serveur, avec persistance IndexedDB.
+                    </p>
+                    <span class="text-cyan small fw-800 letter-spacing-1 d-block"
+                      >JAVASCRIPT ES6+ · SHEETJS (XLSX) · CHART.JS · LEAFLET · INDEXEDDB</span
+                    >
+                  </div>
+                </div>
+                <div class="project-footer px-4 pb-4 pt-2 d-flex align-items-center justify-content-between">
+                  <a
+                    href="https://github.com/Rangbaroland/APP_Analyse/tree/main/App_Analyse"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-footer-link"
+                  >
+                    <i class="fab fa-github me-1"></i>Code source <i class="fa-solid fa-arrow-up-right-from-square ms-1 small"></i>
+                  </a>
+                  <button
+                    type="button"
+                    class="project-footer-preview btn-lightbox"
+                    data-img="photo/excel-analyser.png"
+                    data-title="DATAAPP — Excel Data Analyser & Cartographie BI"
+                  >
+                    <i class="fa-solid fa-expand me-1"></i>Aperçu
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Badges (Certifications) -->
+      <section id="certifications" class="section-padding bg-darker">
+        <div class="container">
+          <span class="section-tag">Secteur 06 · Badges</span>
+          <h2 class="display">
+            Badges &amp; <span class="text-cyan">Trophées.</span>
+          </h2>
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="certification-card h-100">
+                <div class="p-4">
+                  <span
+                    class="text-cyan small fw-800 uppercase letter-spacing-1 d-block mb-1"
+                    >Validé</span
+                  >
+                  <h3 class="fs-5 text-white mb-2">
+                    Certification JavaScript (ES6+)
+                  </h3>
+                  <p class="text-secondary small mb-0">
+                    Programmation asynchrone, manipulation du DOM et
+                    architecture front-end.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="certification-card h-100">
+                <div class="p-4">
+                  <span
+                    class="text-cyan small fw-800 uppercase letter-spacing-1 d-block mb-1"
+                    >Validé</span
+                  >
+                  <h3 class="fs-5 text-white mb-2">Certification React.js</h3>
+                  <p class="text-secondary small mb-0">
+                    Conception de composants réutilisables, gestion d'état
+                    (Hooks) et consommation d'API REST.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="certification-card h-100">
+                <div class="p-4">
+                  <span
+                    class="text-muted small fw-800 uppercase letter-spacing-1 d-block mb-1"
+                    >En cours</span
+                  >
+                  <h3 class="fs-5 text-white mb-2">
+                    Certification Microsoft Power BI
+                  </h3>
+                  <p class="text-secondary small mb-0">
+                    Modélisation de données, mesures DAX et création de rapports
+                    décisionnels interactifs.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="certification-card h-100 d-flex flex-column justify-content-between">
+                <div class="p-4 pb-2">
+                  <span
+                    class="text-cyan small fw-800 uppercase letter-spacing-1 d-block mb-1"
+                    >HP LIFE · 15/12/2026</span
+                  >
+                  <h3 class="fs-5 text-white mb-2">
+                    Introduction de sensibilisation à la cybersécurité
+                  </h3>
+                  <p class="text-secondary small mb-2">
+                    Identification des menaces courantes en cybersécurité et
+                    bonnes pratiques pour sécuriser les données et informations
+                    en ligne.
+                  </p>
+                  <span class="text-muted small d-block"
+                    >N° 09879106-81cb-416f-bab1-ce3d3c8b704e</span
+                  >
+                </div>
+                <div class="px-4 pb-4 pt-2">
+                  <button
+                    type="button"
+                    class="project-footer-preview btn-lightbox"
+                    data-img="photo/certif-cybersecurite.png"
+                    data-title="Certificat HP LIFE — Introduction de sensibilisation à la cybersécurité"
+                  >
+                    <i class="fa-solid fa-expand me-1"></i>Voir le certificat
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="certification-card h-100 d-flex flex-column justify-content-between">
+                <div class="p-4 pb-2">
+                  <span
+                    class="text-cyan small fw-800 uppercase letter-spacing-1 d-block mb-1"
+                    >HP LIFE · 15/12/2026</span
+                  >
+                  <h3 class="fs-5 text-white mb-2">
+                    Des présentations efficaces
+                  </h3>
+                  <p class="text-secondary small mb-2">
+                    Adaptation du discours au public cible, structuration et
+                    conduite de présentations persuasives et efficaces.
+                  </p>
+                  <span class="text-muted small d-block"
+                    >N° 1b28a271-3709-4ad7-a07f-df877489fe5b</span
+                  >
+                </div>
+                <div class="px-4 pb-4 pt-2">
+                  <button
+                    type="button"
+                    class="project-footer-preview btn-lightbox"
+                    data-img="photo/certif-presentations-efficaces.png"
+                    data-title="Certificat HP LIFE — Des présentations efficaces"
+                  >
+                    <i class="fa-solid fa-expand me-1"></i>Voir le certificat
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="certification-card h-100 d-flex flex-column justify-content-between">
+                <div class="p-4 pb-2">
+                  <span
+                    class="text-cyan small fw-800 uppercase letter-spacing-1 d-block mb-1"
+                    >HP LIFE · 16/12/2026</span
+                  >
+                  <h3 class="fs-5 text-white mb-2">
+                    Les e-mails professionnels
+                  </h3>
+                  <p class="text-secondary small mb-2">
+                    Structuration, rédaction et utilisation efficace des e-mails
+                    dans différents scénarios professionnels.
+                  </p>
+                  <span class="text-muted small d-block"
+                    >N° aea27ee5-70b3-4654-bc7a-a23c3f7497d4</span
+                  >
+                </div>
+                <div class="px-4 pb-4 pt-2">
+                  <button
+                    type="button"
+                    class="project-footer-preview btn-lightbox"
+                    data-img="photo/certif-emails-professionnels.png"
+                    data-title="Certificat HP LIFE — Les e-mails professionnels"
+                  >
+                    <i class="fa-solid fa-expand me-1"></i>Voir le certificat
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="section-padding">
+        <div class="container text-center">
+          <div class="row justify-content-center">
+            <div class="col-lg-8">
+              <span class="section-tag justify-content-center d-inline-flex"
+                >Secteur 07 · Communication</span
+              >
+              <h2 class="display">
+                Transmettre un <span class="text-cyan">Signal.</span>
+              </h2>
+              <p class="text-secondary mb-4">
+                Un projet web, une opportunité de recrutement ou une demande de
+                démonstration ? Envoyez votre message ci-dessous.
+              </p>
+              <form id="contactForm" class="text-start mt-4">
+                <div class="row">
+                  <div class="col-md-6 mb-4">
+                    <label for="contactName" class="visually-hidden"
+                      >Votre Nom</label
+                    >
+                    <input
+                      type="text"
+                      id="contactName"
+                      name="name"
+                      class="form-control-saas"
+                      placeholder="Votre Nom"
+                      autocomplete="name"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6 mb-4">
+                    <label for="contactEmail" class="visually-hidden"
+                      >Votre Email</label
+                    >
+                    <input
+                      type="email"
+                      id="contactEmail"
+                      name="email"
+                      class="form-control-saas"
+                      placeholder="Votre Email"
+                      autocomplete="email"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="mb-4">
+                  <label for="contactMessage" class="visually-hidden"
+                    >Votre Message</label
+                  >
+                  <textarea
+                    id="contactMessage"
+                    name="message"
+                    class="form-control-saas"
+                    rows="5"
+                    placeholder="Votre Message"
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary-saas w-100">
+                  Émettre la transmission
+                </button>
+              </form>
+              <div
+                id="contact-terminal"
+                class="contact-terminal mt-4 d-none text-start"
+                role="region"
+                aria-live="polite"
+                aria-label="Console de transmission"
+              >
+                <div
+                  class="terminal-header d-flex align-items-center justify-content-between p-2"
+                >
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                  </div>
+                  <span class="terminal-title uppercase letter-spacing-1"
+                    >GALAXY_OS_COMM_v1.0.exe</span
+                  >
+                  <span></span>
+                </div>
+                <div class="terminal-body p-3 font-monospace">
+                  <div class="terminal-output"></div>
+                </div>
+                <div
+                  id="terminal-actions"
+                  class="terminal-actions p-3 border-top border-dark d-none d-flex flex-wrap gap-2 justify-content-between align-items-center"
+                >
+                  <div class="d-flex flex-wrap gap-2">
+                    <a
+                      id="terminalMailto"
+                      href="mailto:rolandrangba@gmail.com"
+                      class="btn btn-primary-saas btn-sm py-2 px-3"
+                    >
+                      <i class="fa-solid fa-envelope me-2"></i>Envoyer par Email
+                    </a>
+                    <a
+                      id="terminalWhatsapp"
+                      href="https://wa.me/2250173931199"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-outline-saas btn-sm py-2 px-3"
+                    >
+                      <i class="fab fa-whatsapp me-2"></i>Envoyer via WhatsApp
+                    </a>
+                  </div>
+                  <button
+                    type="button"
+                    id="terminalReset"
+                    class="btn btn-link text-secondary small text-decoration-none"
+                  >
+                    Modifier le message
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container text-center">
+        <h2 class="text-white mb-4 fw-800">RR_</h2>
+        <div class="mb-4">
+          <a
+            href="https://github.com/RangbaRoland"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gray mx-3 fs-4"
+            aria-label="Profil GitHub"
+            ><i class="fab fa-github"></i
+          ></a>
+          <a
+            href="https://www.linkedin.com/in/rolandeliot-rangba"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gray mx-3 fs-4"
+            aria-label="Profil LinkedIn"
+            ><i class="fab fa-linkedin"></i
+          ></a>
+          <a
+            href="mailto:rolandrangba@gmail.com"
+            class="text-gray mx-3 fs-4"
+            aria-label="Envoyer un email"
+            ><i class="fas fa-envelope"></i
+          ></a>
+        </div>
+        <p class="text-gray small">
+          © 2026 Roland-Eliot Rangba · Galaxy OS · Tous droits réservés.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Bouton flottant WhatsApp -->
+    <a
+      href="https://wa.me/2250173931199"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="whatsapp-float"
+      aria-label="Contacter sur WhatsApp"
+    >
+      <i class="fab fa-whatsapp"></i>
+      <span class="whatsapp-ping"></span>
+    </a>
+
+    <!-- Sélecteur de Thème (Theme Picker) -->
+    <div id="theme-picker" class="theme-picker">
+      <button
+        class="theme-toggle-btn"
+        type="button"
+        title="Changer le thème de couleur"
+        aria-label="Changer le thème de couleur"
+        aria-expanded="false"
+      >
+        <i class="fa-solid fa-palette" aria-hidden="true"></i>
+      </button>
+      <div class="theme-options" role="group" aria-label="Couleurs du thème">
+        <button
+          class="theme-opt active"
+          type="button"
+          data-color="cyan"
+          style="background: #00f0ff"
+          title="Cyan galactique"
+          aria-label="Thème Cyan galactique"
+        ></button>
+        <button
+          class="theme-opt"
+          type="button"
+          data-color="magenta"
+          style="background: #ff2e97"
+          title="Magenta cyber"
+          aria-label="Thème Magenta cyber"
+        ></button>
+        <button
+          class="theme-opt"
+          type="button"
+          data-color="violet"
+          style="background: #8b5cff"
+          title="Violet profond"
+          aria-label="Thème Violet profond"
+        ></button>
+        <button
+          class="theme-opt"
+          type="button"
+          data-color="lime"
+          style="background: #b4ff3a"
+          title="Vert matrix"
+          aria-label="Thème Vert matrix"
+        ></button>
+        <button
+          class="theme-opt"
+          type="button"
+          data-color="orange"
+          style="background: #ff9f0a"
+          title="Orange solaire"
+          aria-label="Thème Orange solaire"
+        ></button>
+      </div>
+    </div>
+
+    <!-- Visionneuse plein écran des captures (Lightbox HUD) -->
+    <div id="project-lightbox" class="project-lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxTitle">
+      <div class="lightbox-backdrop"></div>
+      <div class="lightbox-dialog">
+        <div class="lightbox-header d-flex align-items-center justify-content-between">
+          <span id="lightboxTitle" class="lightbox-title">APERÇU DE LA MISSION</span>
+          <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Fermer l'aperçu">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="lightbox-body">
+          <img id="lightboxImg" src="" alt="Aperçu plein écran du projet" />
+        </div>
+      </div>
+    </div>
+
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"
+    ></script>
+    <script
+      defer
+      src="https://unpkg.com/three@0.160.0/build/three.min.js"
+    ></script>
+    <script
+      defer
+      src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+    <script defer src="./script.js"></script>
+  </body>
+</html>
