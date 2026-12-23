@@ -410,7 +410,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================================================
     const typewriterElement = document.getElementById('typewriter');
     if (!prefersReducedMotion && typewriterElement) {
-        const words = ['DÉVELOPPEUR FRONT-END', "ARCHITECTE D'INTERFACES", 'GÉNIE LOGICIEL', 'EXPLORATEUR DE CODE'];
+        const words = ['DÉVELOPPEUR FULL STACK', "ARCHITECTE D'INTERFACES", 'GÉNIE LOGICIEL', 'EXPLORATEUR DE CODE'];
         let wi = 0, ci = words[0].length, deleting = true;
         function type() {
             const word = words[wi];
