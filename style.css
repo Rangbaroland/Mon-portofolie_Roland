@@ -1272,3 +1272,36 @@ footer h2 { font-family: var(--font-display); letter-spacing: 4px; text-shadow: 
     .scanlines, .photo-scan, .whatsapp-ping { display: none !important; }
     .progress-bar { width: auto; }
 }
+
+/* Scène 3D : la photo reste affichée tant que le danseur n'est pas chargé */
+#scene3d { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.hero-name { font-size: 1.3rem; margin-bottom: 0; }
+.hero-title.hero-serif { font-family: 'Cormorant Garamond', serif; text-transform: none; letter-spacing: 0; font-size: clamp(2.8rem, 6.5vw, 5.8rem); line-height: 1; }
+.hero-serif em { color: #9fd4ff; font-weight: 500; }
+.dance-ui { display: none; align-self: flex-end; text-align: center; }
+.dancer-ready .dance-ui { display: block; }
+.dancer-ready .hero-photo-wrap { display: none; }
+.hero3d-toast { min-height: 1.5em; color: var(--lime); font-family: monospace; }
+.dance-ui { position: fixed; bottom: 16px; right: 100px; z-index: 5; }
+@media (max-width: 991px) {
+  .dance-ui { right: auto; left: 50%; transform: translateX(-50%); bottom: 16px; }
+}
+
+.hero-subtitle { display: block; font-size: 1rem; letter-spacing: 2px; opacity: 0.9; margin-bottom: 12px; }
+.hero-mail a { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: #fff; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.hero-links a { padding: 10px 22px; border: 1px solid #ffffff40; border-radius: 99px; color: #fff; text-decoration: none; background: #0a103880; }
+.sound-btn { position: fixed; top: 92px; right: 16px; z-index: 20; background: #0a1038cc; color: #fff; border: 1px solid #ffffff40; border-radius: 99px; padding: 6px 14px; }
+.hero3d-toast { position: fixed; top: 92px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 10px 18px; background: #06121fe6; border-radius: 8px; }
+.hero3d-toast:empty { display: none; }
+@media (min-width: 992px) {
+  .hero-links { justify-content: flex-start; }
+  #about > .container { margin-left: 3%; max-width: 54%; }
+  #about [class*="col-"] { width: 100%; }
+  #projects [class*="col-"] { width: 100%; }
+  #projects .project-card { min-height: 85vh; max-width: 36%; background: none; border: 0; box-shadow: none; clip-path: none; justify-content: flex-end !important; }
+  #projects .project-img { height: auto; background: none; }
+  #projects .project-img img { display: none; }
+  #projects .project-links { position: static; opacity: 1; transform: none; background: none; justify-content: flex-start; }
+}
+@media (min-width: 992px) { #projects .project-card { backdrop-filter: none; -webkit-backdrop-filter: none; text-shadow: 0 0 8px #000; } }
