@@ -142,17 +142,25 @@
   letters.position.set(0, 6.4, -2);
   scene.add(letters);
 
-  // Grand écran flottant (section Missions)
-  const screen = new T.Mesh(new T.PlaneGeometry(8, 4.5), new T.MeshBasicMaterial({ fog: false }));
-  screen.position.set(2.4, 3.65, -0.5);
-  screen.rotation.y = -0.12;
-  const threads = new T.LineSegments(new T.BufferGeometry(), new T.LineBasicMaterial({ color: 0x6fd8ff, transparent: true, opacity: 0.55 }));
-  scene.add(screen, threads);
-  const cards = [...document.querySelectorAll('#projects .project-card')], cache = {}, loader = new T.TextureLoader();
-  const show = src => {
-    cache[src] = cache[src] || loader.load(src);
-    if (screen.material.map !== cache[src]) { screen.material.map = cache[src]; screen.material.needsUpdate = true; }
-  };
+  // Un écran 3D par projet posé dans la scène, les autres visibles au loin
+  const projectScreens = new T.Group();
+  scene.add(projectScreens);
+  const loader = new T.TextureLoader();
+  const cards = [...document.querySelectorAll('#projects .project-card')];
+  const screenGapX = 11, screenGapZ = 14;
+  const screens = cards.map((card, i) => {
+    const src = card.querySelector('img')?.getAttribute('src');
+    const mat = new T.MeshBasicMaterial({ map: src ? loader.load(src) : null, transparent: true, opacity: 0.95 });
+    const mesh = new T.Mesh(new T.PlaneGeometry(7.2, 4.05), mat);
+    mesh.position.set(2.4 + i * screenGapX, 3.55, -i * screenGapZ - 0.5);
+    mesh.rotation.y = -0.14;
+    projectScreens.add(mesh);
+    return mesh;
+  });
+  const threads = new T.LineSegments(new T.BufferGeometry(), new T.LineBasicMaterial({ color: 0x6fd8ff, transparent: true, opacity: 0.6 }));
+  scene.add(threads);
+  const camTarget = new T.Vector3(0, 3, 13);
+  const lookTarget = new T.Vector3(0, 3, 0);
 
   // Petite boucle musicale originale, coupée par défaut
   let audio, beat;
@@ -248,15 +256,23 @@
         if (c.position.y < 0.2) c.position.y = 12.5;
       });
     }
-    // Position du danseur et décor selon la section visible
+    // Position du danseur, caméra et écrans projets selon la section visible
     const wide = innerWidth > 991, mid = innerHeight / 2;
     const seen = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.top < mid && r.bottom > mid; };
     const inAbout = seen(document.getElementById('about')), inWork = wide && seen(document.getElementById('projects'));
     const inAnyWork = seen(document.getElementById('projects'));
     const projectMoods = [moodColors.blue, moodColors.red, moodColors.green, moodColors.purple];
+    let projectProgress = 0, activeIdx = 0;
     if (inAnyWork && cards.length) {
-      const dist = c => Math.abs(c.getBoundingClientRect().top + c.offsetHeight / 2 - mid);
-      const activeIdx = cards.reduce((best, c, idx) => dist(c) < dist(cards[best]) ? idx : best, 0);
+      const centers = cards.map(c => c.getBoundingClientRect().top + c.offsetHeight / 2);
+      activeIdx = centers.reduce((best, y, idx) => Math.abs(y - mid) < Math.abs(centers[best] - mid) ? idx : best, 0);
+      for (let i = 0; i < centers.length - 1; i++) {
+        if (mid >= centers[i] && mid <= centers[i + 1]) {
+          projectProgress = i + (mid - centers[i]) / Math.max(1, centers[i + 1] - centers[i]);
+          break;
+        }
+        if (mid > centers[centers.length - 1]) projectProgress = centers.length - 1;
+      }
       targetMood = projectMoods[activeIdx % projectMoods.length];
     } else if (seen(document.getElementById('education')) || seen(document.getElementById('experience')) || seen(document.getElementById('certifications'))) {
       targetMood = moodColors.purple;
@@ -268,17 +284,30 @@
     currentMood.lerp(targetMood, Math.min(1, dt * 2.5));
     scene.background.copy(currentMood);
     scene.fog.color.copy(currentMood);
-    const x = !wide ? 0 : Math.min(4.2, 2.5 * camera.aspect) * (inWork ? -1.35 : 1);
-    stage.position.x += (x - stage.position.x) * Math.min(1, dt * 3);
+    threads.material.color.copy(currentMood).lerp(new T.Color(0xffffff), 0.55);
+
+    const focusX = inWork ? projectProgress * screenGapX : 0;
+    const focusZ = inWork ? -projectProgress * screenGapZ : 0;
+    camTarget.set(focusX, 3, 13 + focusZ);
+    lookTarget.set(focusX, 3, focusZ);
+    const kCam = Math.min(1, dt * 4);
+    camera.position.lerp(camTarget, kCam);
+    camera.lookAt(lookTarget);
+
+    const xOffset = !wide ? 0 : Math.min(4.2, 2.5 * camera.aspect) * (inWork ? -1.15 : 1);
+    stage.position.x += (focusX + xOffset - stage.position.x) * Math.min(1, dt * 3.5);
+    stage.position.z += (focusZ - stage.position.z) * Math.min(1, dt * 3.5);
+
     letters.visible = wide && inAbout;
     letters.position.x = stage.position.x;
-    screen.visible = threads.visible = inWork;
+    projectScreens.visible = threads.visible = inWork;
     moon.visible = !inWork && !inAbout;
-    if (inWork) {
-      const dist = c => Math.abs(c.getBoundingClientRect().top + c.offsetHeight / 2 - mid);
-      const card = cards.reduce((a, b) => dist(b) < dist(a) ? b : a);
-      show(card.querySelector('img').getAttribute('src'));
-      threads.geometry.setFromPoints([-1, 1].flatMap(k => [new T.Vector3(stage.position.x, 0.3, 0), new T.Vector3(2.4 + k * 4, 1.4, -0.5), new T.Vector3(stage.position.x, 0.3, 0), new T.Vector3(2.4 + k * 4, 5.9, -0.5)]));
+    if (inWork && screens[activeIdx]) {
+      const s = screens[activeIdx], sx = s.position.x, sy = s.position.y, sz = s.position.z;
+      threads.geometry.setFromPoints([-1, 1].flatMap(k => [
+        new T.Vector3(stage.position.x, 0.3, stage.position.z), new T.Vector3(sx + k * 3.6, sy - 2.025, sz),
+        new T.Vector3(stage.position.x, 0.3, stage.position.z), new T.Vector3(sx + k * 3.6, sy + 2.025, sz),
+      ]));
     }
     const home = scrollY < innerHeight * 0.6;
     box.style.opacity = !wide ? (home ? 0.6 : 0.4) : home || inAbout || inWork ? 1 : 0.5;

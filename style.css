@@ -1304,4 +1304,6 @@ footer h2 { font-family: var(--font-display); letter-spacing: 4px; text-shadow: 
   #projects .project-img img { display: none; }
   #projects .project-links { position: static; opacity: 1; transform: none; background: none; justify-content: flex-start; }
 }
-@media (min-width: 992px) { #projects .project-card { backdrop-filter: none; -webkit-backdrop-filter: none; text-shadow: 0 0 8px #000; } }
+@media (min-width: 992px) {
+  #projects .project-card { backdrop-filter: none; -webkit-backdrop-filter: none; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85); padding-bottom: 2.5rem; }
+}
